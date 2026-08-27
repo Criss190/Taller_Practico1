@@ -1,0 +1,4 @@
+Mariana Alejandra Gordillo Meneses
+Julian David Cristancho Niño
+
+En la carpeta pruebas se encuentran las imagenes de ejecución del código.

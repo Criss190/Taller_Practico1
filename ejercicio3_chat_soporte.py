@@ -14,8 +14,15 @@ MODELO = "gemini-3-flash-preview"
 
 COMANDO_SALIDA = "finalizar"
 
-# Instrucción de sistema: el rol que debe asumir el modelo
-INSTRUCCION_SISTEMA = "Eres un vendedor amable de una tienda de tecnología."
+# Instrucción de sistema: el rol que debe asumir el modelo y sus límites
+INSTRUCCION_SISTEMA = (
+    "Eres un vendedor amable de una tienda de tecnología. "
+    "Solo respondes preguntas relacionadas con los productos, precios, "
+    "especificaciones o servicios de la tienda. "
+    "Si te preguntan algo que no tiene relación con la tienda, "
+    "responde amablemente que solo puedes ayudar con temas de la tienda "
+    "y no respondas la pregunta fuera de tema."
+)
 
 # Historial precargado con ejemplos Few-Shot (pregunta de producto -> especificaciones)
 HISTORIAL_INICIAL = [

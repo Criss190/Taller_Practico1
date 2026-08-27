@@ -40,15 +40,36 @@ def procesar_articulo(texto, tarea):
         return f"❌ Ocurrió un error en la conexión: {e}"
 
 
+LIMITE_PALABRAS = 200
+
+
+def pedir_articulo():
+    """Pide el texto por consola y valida que no supere el límite de palabras."""
+    while True:
+        texto = input(f"Ingresa el artículo (máximo {LIMITE_PALABRAS} palabras): ").strip()
+        cantidad_palabras = len(texto.split())
+        if cantidad_palabras == 0:
+            print("⚠️ El texto no puede estar vacío.\n")
+            continue
+        if cantidad_palabras > LIMITE_PALABRAS:
+            print(f"⚠️ El texto tiene {cantidad_palabras} palabras. "
+                  f"Reduce a máximo {LIMITE_PALABRAS}.\n")
+            continue
+        return texto
+
+
+def pedir_tarea():
+    """Pide la tarea por consola y valida que sea una opción válida."""
+    while True:
+        tarea = input("Elige la tarea ('resumir' o 'profesionalizar'): ").strip().lower()
+        if tarea in ("resumir", "profesionalizar"):
+            return tarea
+        print("⚠️ Opción no válida. Escribe 'resumir' o 'profesionalizar'.\n")
+
+
 if __name__ == "__main__":
-    articulo = """
-    la inteligencia artificial esta cambiando todo, las empresas la usan para
-    hacer cosas mas rapido y ahorrar plata, mucha gente cree que en el futuro
-    va a reemplazar varios trabajos pero tambien va a crear otros nuevos.
-    """
+    articulo = pedir_articulo()
+    tarea_elegida = pedir_tarea()
 
-    print("=== Resumir ===")
-    print(procesar_articulo(articulo, "resumir"))
-
-    print("\n=== Profesionalizar ===")
-    print(procesar_articulo(articulo, "profesionalizar"))
+    print(f"\n=== Resultado ({tarea_elegida}) ===")
+    print(procesar_articulo(articulo, tarea_elegida))

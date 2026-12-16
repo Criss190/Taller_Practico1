@@ -1,4 +1,20 @@
-# Taller Gemini API
+# Gemini API Workshop — Applied AI Exercises
+
+A university workshop exploring practical integration of generative AI in Python.
+
+| Exercise | Purpose |
+| --- | --- |
+| [Basic connection](ejercicio1_conexion_basica.py) | Call the Gemini API from Python |
+| [Text processor](ejercicio2_procesador_textos.py) | Summarise or adapt the tone of user-provided text |
+| [Support chat](ejercicio3_chat_soporte.py) | Interactive conversation with a model |
+
+**Stack:** Python · Google Gen AI SDK · python-dotenv
+
+**Security:** use environment variables for API keys; never commit secrets or send sensitive personal information to model providers. These examples are coursework, not production applications.
+
+---
+
+## Original setup instructions (Spanish)
 
 ## Instrucciones de ejecución del código
 
